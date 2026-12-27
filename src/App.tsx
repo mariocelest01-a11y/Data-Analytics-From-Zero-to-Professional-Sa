@@ -38,6 +38,7 @@ interface ModuleItem {
   description: string;
   icon: LucideIcon;
   logo?: ToolLogoKey;
+  image?: string;
   featured?: boolean;
   bonus?: boolean;
 }
@@ -121,6 +122,7 @@ const MODULES: ModuleItem[] = [
     title: '100+ DASHBOARDS',
     description: 'Ready-to-use templates to explore and study',
     icon: Layers,
+    image: '/assets/aistudio/WhatsApp_Image_2026-12-27_at_22.50.01_72da7abb.jpeg',
     bonus: true,
   },
 ];
@@ -502,9 +504,9 @@ export default function App() {
           </div>
 
           <div className="modules-grid">
-            {MODULES.map(({ number, title, description, icon: Icon, logo, featured, bonus }) => (
+            {MODULES.map(({ number, title, description, icon: Icon, logo, image, featured, bonus }) => (
               <article
-                className={`module-card${featured ? ' module-featured' : ''}`}
+                className={`module-card${featured ? ' module-featured' : ''}${image ? ' module-has-image' : ''}`}
                 key={number}
               >
                 <div className="module-card-top">
@@ -519,6 +521,15 @@ export default function App() {
                 </div>
                 <h3>{title}</h3>
                 <p>{description}</p>
+                {image ? (
+                  <div className="module-image-preview">
+                    <img
+                      src={image}
+                      alt={`${title} preview`}
+                      referrerPolicy="no-referrer"
+                    />
+                  </div>
+                ) : null}
                 {bonus ? <span className="bonus-label">BONUS</span> : null}
               </article>
             ))}

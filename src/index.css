@@ -859,6 +859,23 @@ summary:focus-visible {
   line-height: 1.55;
 }
 
+.module-image-preview {
+  margin-top: 12px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid oklch(100% 0 0 / 0.12);
+  background: linear-gradient(135deg, #27448f 0%, #314496 52%, #47399c 100%);
+  padding: 4px;
+}
+
+.module-image-preview img {
+  width: 100%;
+  height: 112px;
+  object-fit: contain;
+  display: block;
+  border-radius: 7px;
+}
+
 .bonus-label {
   color: var(--aqua);
   margin-top: 12px;
